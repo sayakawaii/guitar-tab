@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 平凡之路 | [平凡之路_吉他谱_大树音乐屋.pdf](平凡之路/平凡之路_吉他谱_大树音乐屋.pdf) | [大树音乐屋](https://www.youtube.com/watch?v=VsjkwWKKyxc)（视频截谱） |
 | 平凡之路（+间奏 solo） | [平凡之路_吉他谱_大树+间奏solo.pdf](平凡之路_solo/平凡之路_吉他谱_大树+间奏solo.pdf)，试听：[全曲](平凡之路_solo/平凡之路_试听_全曲.mp3) / [主歌二](平凡之路_solo/平凡之路_试听_主歌二.mp3) / [副歌尾+solo](平凡之路_solo/平凡之路_试听_副歌尾+间奏solo.mp3) | 正歌：大树音乐屋（矢量重排）；间奏 solo：按[原曲](https://www.youtube.com/watch?v=NjTT5_RSkw4) rap 段和声新编；试听为钢弦木吉他采样渲染 |
-| 一生所爱（卢冠廷现场版） | [一生所爱_吉他弹唱谱_卢冠廷现场版.pdf](一生所爱/一生所爱_吉他弹唱谱_卢冠廷现场版.pdf) | [Beyond Imagination Music Live](https://www.youtube.com/watch?v=LYkOG5OmUcA)（2015，编曲 卢家宏）按录音扒写：和弦、伴奏型、前奏 |
+| 一生所爱（卢冠廷现场版） | [一生所爱_吉他弹唱谱_卢冠廷现场版.pdf](一生所爱/一生所爱_吉他弹唱谱_卢冠廷现场版.pdf) | [Beyond Imagination Music Live](https://www.youtube.com/watch?v=LYkOG5OmUcA)（2015，编曲 卢家宏）按录音扒写：Drop D + 变调夹 2 品，和弦、伴奏型、前奏 |
 | 安和桥 | [安和桥_吉他弹唱谱_大树编配+伊森间奏.pdf](安和桥/安和桥_吉他弹唱谱_大树编配+伊森间奏.pdf) | 正歌：[大树音乐屋](https://www.youtube.com/watch?v=QsUSoMVoHcQ)；间奏：[Mr.伊森](https://www.youtube.com/shorts/2oKCmPwX558)（音频转写） |
 
 曲谱版权归原编配者所有，仅供个人练习。
