@@ -5,6 +5,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 import math, re
+from data import X, CHORDS, E, DM, DMA, CC, BB, FF, IN1, IN3, IN4, END
 
 pdfmetrics.registerFont(TTFont("YH", "C:/Windows/Fonts/msyh.ttc", subfontIndex=0))
 pdfmetrics.registerFont(TTFont("YHB", "C:/Windows/Fonts/msyhbd.ttc", subfontIndex=0))
@@ -13,20 +14,7 @@ PW, PH = A4
 ML, MR, MT, MB = 42, 42, 46, 50
 CW = PW - ML - MR
 GAP = 6.2          # distance between tab strings
-X = "×"
 RED = (0.82, 0.25, 0.3)
-
-# ---------------------------------------------------------------- chords
-# frets from string 6 to string 1; -1 = muted, 0 = open; base = first fret shown
-CHORDS = {                     # Drop D: string 6 is D
-    "Dm": ([0, 0, 0, 2, 3, 1], 1),
-    "D": ([0, 0, 0, 2, 3, 2], 1),
-    "C": ([-1, 3, 2, 0, 1, 0], 1),
-    "Bbmaj7": ([-1, 1, 0, 2, 3, -1], 1),
-    "F": ([3, 0, 3, 2, -1, -1], 1),
-    "Dm/A": ([-1, 0, 0, 2, 3, 1], 1),
-}
-
 
 def chord_diagram(c, name, x, y, w=22, label=True, fs=7.5):
     """Draw diagram with top-left at (x, y) (y = top of the name)."""
@@ -61,11 +49,7 @@ def chord_diagram(c, name, x, y, w=22, label=True, fs=7.5):
     return fs + 6 + rows * cell_h + 2
 
 
-# ---------------------------------------------------------------- tab model
-def E(d, notes=(), chord=None, tech=None, tie=False, strum=None, arp=False, rest=False, harm=False, rng=(1, 6)):
-    return dict(d=d, n=list(notes), chord=chord, tech=tech, tie=tie, strum=strum, arp=arp, rest=rest, harm=harm, rng=rng)
-
-
+# ---------------------------------------------------------------- drawing
 def label_box(c, text, x, y, fs=9):
     w = pdfmetrics.stringWidth(text, "YHB", fs) + 8
     c.setFillColorRGB(*RED)
@@ -279,33 +263,7 @@ def chord_lyric_line(c, text, x, y, fs=10.5):
     return fs + 16
 
 
-# ---------------------------------------------------------------- music data (Drop D, capo 2, D-key shapes; sounds in E minor)
-def pulse(chord, root, mid, top, label=True):
-    """Thumb keeps straight eighths on the root; fingers add a mid note on beats 1/3 and two treble notes on 2/4."""
-    ev = []
-    for beat in range(4):
-        notes = [root] + ([mid] if beat % 2 == 0 else list(top))
-        ev.append(E(2, notes, chord if (beat == 0 and label) else None))
-        ev.append(E(2, [root]))
-    return ev
-
-
-DM = pulse("Dm", (6, "0"), (4, "0"), [(3, "2"), (2, "3")])
-DMA = pulse("Dm/A", (5, "0"), (4, "0"), [(3, "2"), (2, "3")])
-CC = pulse("C", (5, "3"), (4, "2"), [(2, "1"), (1, "0")])
-BB = pulse("Bbmaj7", (5, "1"), (4, "0"), [(3, "2"), (2, "3")])
-FF = pulse("F", (6, "3"), (5, "0"), [(4, "3"), (3, "2")])
-
-# Intro: open D-string pulse with the 4th-string F→F# hammer-on (blues colour), then a D-minor pentatonic fill
-IN1 = [E(2, [(6, "0"), (5, "0")], "D"), E(2, [(5, "0")]), E(2, [(6, "0"), (5, "0")]), E(1, [(4, "3")], tech="h"), E(1, [(4, "4")]),
-       E(2, [(6, "0"), (3, "2"), (2, "3")]), E(2, [(5, "0")]), E(2, [(6, "0"), (5, "0")]), E(2, [(4, "4"), (3, "2")])]
-IN3 = [E(2, [(6, "0"), (3, "0")], "Dm"), E(1, [(4, "2")]), E(1, [(4, "3")]), E(2, [(6, "0"), (4, "3")]), E(2, [(2, "3")]),
-       E(2, [(6, "0"), (4, "3")]), E(2, [(3, "0")]), E(4, [(6, "0"), (2, "1")])]
-IN4 = [E(2, [(6, "0"), (2, "1")]), E(1, [(3, "2")]), E(1, [(3, "0")]),
-       E(4, [(6, "0"), (5, "0"), (4, "0"), (3, "2"), (2, "3"), (1, "2")], "D", arp=True),
-       E(2, [(6, "0"), (5, "0")]), E(2, [(5, "0")]), E(2, [(6, "0"), (3, "2"), (2, "3")]), E(2, [(5, "0")])]
-END = [E(16, [(6, "0"), (5, "0"), (4, "0"), (3, "2"), (2, "3"), (1, "1")], "Dm", arp=True)]
-
+# ---------------------------------------------------------------- lyrics
 VERSE = [
     "[Dm]从前现在过去了再不来",
     "[Dm]红红落叶长埋尘土内",
