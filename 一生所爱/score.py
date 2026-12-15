@@ -1,11 +1,11 @@
 """Typeset 《一生所爱》 live version (Beyond Imagination Music Live, 2015) — 吉他弹唱谱, transcribed by ear.
-Drop D tuning (6th string to D), capo 2, D-key shapes; frets are relative to the capo."""
+Standard tuning, no capo, E-minor shapes; fingering patterns after 大树音乐屋's tutorial."""
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 import math, re
-from data import X, CHORDS, E, DM, DMA, CC, BB, FF, IN1, IN3, IN4, END
+from data import X, CHORDS, E, INTRO1, EM, DD, CC, GG, S_C, S_G, S_D, S_EM, ENDING
 
 pdfmetrics.registerFont(TTFont("YH", "C:/Windows/Fonts/msyh.ttc", subfontIndex=0))
 pdfmetrics.registerFont(TTFont("YHB", "C:/Windows/Fonts/msyhbd.ttc", subfontIndex=0))
@@ -265,22 +265,22 @@ def chord_lyric_line(c, text, x, y, fs=10.5):
 
 # ---------------------------------------------------------------- lyrics
 VERSE = [
-    "[Dm]从前现在过去了再不来",
-    "[Dm]红红落叶长埋尘土内",
-    "[C]开始终结总是[Dm]没变改",
-    "[C]天边的你飘泊[Dm]在白云外",
+    "[Em]从前现在过去了再不来",
+    "[Em]红红落叶长埋尘土内",
+    "[D]开始终结总是[Em]没变改",
+    "[D]天边的你飘泊[Em]在白云外",
 ]
 VERSE2 = [
-    "[Dm]情人别后永远再不来",
-    "[Dm]无言独坐放眼尘世外",
-    "[C]鲜花总会凋谢[Dm]但会再开",
-    "[C]一生所爱隐约[Dm]在白云外",
+    "[Em]情人别后永远再不来",
+    "[Em]无言独坐放眼尘世外",
+    "[D]鲜花总会凋谢[Em]但会再开",
+    "[D]一生所爱隐约[Em]在白云外",
 ]
 CHORUS = [
-    "[Bbmaj7]苦海翻起[F]爱恨",
-    "[Bbmaj7]在世间难逃[F]避命运",
-    "[Bbmaj7]相亲竟不[F]可接近",
-    "[C]或我应该[Bbmaj7]相信是[Dm]缘份",
+    "[C]苦海翻起[G]爱恨",
+    "[C]在世间难逃[G]避命运",
+    "[C]相亲竟不[G]可接近",
+    "[D]或我应该[C]相信是[Em]缘份",
 ]
 
 
@@ -356,65 +356,63 @@ def note(text):
 c.setFont("YHB", 24)
 c.drawCentredString(PW / 2, y[0] - 20, "一生所爱")
 c.setFont("YH", 9)
-c.drawCentredString(PW / 2, y[0] - 38, "曲：卢冠廷  词：唐书琛  原唱：卢冠廷   原调 Em  选调 Dm  Drop D 调弦（6 弦降为 D）  变调夹 2 品  4/4  约 83 拍/分")
+c.drawCentredString(PW / 2, y[0] - 38, "曲：卢冠廷  词：唐书琛  原唱：卢冠廷    原调 Em  选调 Em    标准调弦  不夹变调夹    4/4    约 83 拍/分")
 c.setFont("YH", 8)
 c.setFillColorRGB(0.35, 0.35, 0.35)
-c.drawCentredString(PW / 2, y[0] - 52, "版本：Beyond Imagination Music Live（2015，环球唱片官方现场视频，编曲 卢家宏）· 吉他 + 二胡 · 本谱按现场录音扒写")
+c.drawCentredString(PW / 2, y[0] - 52, "结构按 Beyond Imagination Music Live（2015，编曲 卢家宏）现场版；指法、节奏型参考大树音乐屋《一生所爱》弹唱教学")
 c.setFillColorRGB(0, 0, 0)
 y[0] -= 70
 
 label_box(c, "和弦", ML, y[0] - 10)
 cx = ML + 50
-for name in ["Dm", "D", "C", "Bbmaj7", "F", "Dm/A"]:
+for name in ["Em", "D", "C", "G", "Am", "B7"]:
     chord_diagram(c, name, cx, y[0], w=22, fs=8)
     cx += 50
 y[0] -= 50
-note("结构：前奏 → 主歌一 → 副歌 → 间奏（2 小节）→ 主歌二 → 副歌 → 二胡独奏 → 副歌（末句“或我应该相信是缘份”反复）→ 尾奏")
-note("6 弦降为 D 后夹 2 品：6 弦、4 弦空弦是持续的低音（实际音 E），整首几乎都在 D 小调指法的开放把位上；谱中品位均从变调夹算起。")
-note("和弦名按指法写；实际音高高一个全音：Dm=Em，C=D，Bbmaj7=Cmaj7，F=G。前奏开头的 4 弦 3→4 品击弦（F→F#）带出 D 大三和弦的蓝调色彩。")
+note("结构：前奏 → 主歌一 → 副歌 → 间奏 → 主歌二 → 副歌 → 二胡独奏 → 副歌（末句“或我应该相信是缘份”反复）→ 结尾")
+note("谱中 × 表示弹该弦上的和弦音（左手按住和弦即可）；扫弦箭头 ↑ 为下扫、↓ 为上扫。实际音高与现场版相同（E 小调）。")
 y[0] -= 4
 
 # ---- intro
-section("前奏", "6 弦、5 弦空弦的八分音符律动 + 4 弦 F→F# 击弦，第 3、4 小节是 D 小调五声音阶的过门")
-tab([IN1, IN1, IN3, IN4], ts=(4, 4))
+section("前奏", "反复两遍；每拍：低音 → 3 弦 → 4 弦 → 2 弦，第 2 小节末 6 弦 5→3 品下行接 B7")
+tab(INTRO1, ts=(4, 4))
 
 # ---- accompaniment patterns
-section("伴奏型", "拇指在根音上持续弹八分音符，食指/中指在 1、3 拍加一个中音，2、4 拍弹两根高音弦", keep=110)
-tab([DM, CC, BB, FF], ts=(4, 4))
-note("Dm、C、Bbmaj7、F 四种和弦都用同一个律动，只换根音和上方音；副歌最后的 Dm/A 把拇指移到 5 弦空弦。")
-note("拇指可以用右手掌根轻轻压住低音弦，弹出更有弹性的“闷音”律动。")
+section("节奏型 1", "主歌、第一遍副歌：每拍弹根音，再弹 3、4、2 弦（D 和弦整组上移一根弦：4、2、3、1 弦）", keep=110)
+tab([EM, DD, CC, GG], ts=(4, 4))
+section("节奏型 2", "第二遍及结尾副歌：扫弦，第 3 拍开头空过（与前一个上扫相连）", keep=110)
+tab([S_C, S_G, S_D, S_EM], ts=(4, 4))
 
 # ---- verse 1
-section("主歌一", "每句 4 小节")
+section("主歌一", "节奏型 1，每句 4 小节")
 lyrics(VERSE)
-bars_line(c, "和弦：| Dm | Dm | Dm | Dm |  Dm | Dm | Dm | Dm |  C | C | Dm | Dm |  C | C | Dm | Dm |", ML + 14, y[0] - 2)
+bars_line(c, "和弦：| Em | Em | Em | Em |  Em | Em | Em | Em |  D | D | Em | Em |  D | D | Em | Em |", ML + 14, y[0] - 2)
 y[0] -= 18
 
 # ---- chorus
-section("副歌", "每个和弦两小节；最后一句 C – Bbmaj7 – Dm", keep=120)
+section("副歌", "节奏型 1，每个和弦两小节；最后一句 D – C – Em", keep=120)
 lyrics(CHORUS)
-bars_line(c, "和弦：| Bbmaj7 | Bbmaj7 | F | F | ×3   | C | Bbmaj7 | Dm | Dm/A |", ML + 14, y[0] - 2)
+bars_line(c, "和弦：| C | C | G | G | ×3   | D | C | Em | Em |", ML + 14, y[0] - 2)
 y[0] -= 18
 
-section("间奏", "2 小节，接主歌二")
-tab([DMA, DM], width=CW * 0.5, ts=(4, 4))
+section("间奏", "同前奏（弹一遍），接主歌二")
 
 # ---- verse 2 + chorus
-section("主歌二", "和弦同主歌一", keep=120)
+section("主歌二", "节奏型 1，和弦同主歌一", keep=120)
 lyrics(VERSE2)
-section("副歌", "同上", keep=120)
+section("副歌", "改用节奏型 2 扫弦", keep=120)
 lyrics(CHORUS)
 
 # ---- erhu solo
-section("二胡独奏", "约 19 小节，吉他按主歌和弦伴奏（同一律动）", keep=70)
-bars_line(c, "| Dm | Dm/A | Dm | Dm |  Dm | Dm | Dm | Dm |  C | C | Dm | Dm |  C | C | Dm | Dm |  Dm | Dm | Dm |", ML + 14, y[0] - 4)
+section("二胡独奏", "约 19 小节，吉他用节奏型 1 伴奏", keep=70)
+bars_line(c, "| Em | Em | Em | Em |  Em | Em | Em | Em |  D | D | Em | Em |  D | D | Em | Em |  Em | Em | Em |", ML + 14, y[0] - 4)
 y[0] -= 20
 
-# ---- final chorus + outro
-section("副歌（结尾）", "末句反复三次后进尾奏", keep=140)
+# ---- final chorus + ending
+section("副歌（结尾）", "节奏型 2，末句反复三次", keep=140)
 lyrics(CHORUS[:3] + [CHORUS[3] + "  ×3"])
-section("尾奏", "Dm 律动 2 小节后琶音收尾（现场结尾 F、F# 都有出现，用 Dm 或 D 收都可以）", keep=110)
-tab([DM, DM, END], per_line=3, final=True, measure_start=1, width=CW * 0.75)
+section("结尾", "末句最后一遍放慢，D、C、Em 各扫一下，Em 延长", keep=110)
+tab(ENDING, per_line=2, final=True, width=CW * 0.5)
 
 footer()
 c.save()
